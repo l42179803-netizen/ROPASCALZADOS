@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tienda de Ropa y Calzado</title>
+<style>
+body {
+  margin:0;
+  font-family:'Segoe UI', sans-serif;
+  background:#121212;
+  color:#e0e0e0;
+}
+.container {
+  max-width:1000px;
+  margin:20px auto;
+  padding:10px;
+}
+h1, h2 {
+  text-align:center;
+  color:#ffffff;
+}
+h1 { font-size:32px; margin-bottom:20px; }
+h2 { font-size:24px; margin:20px 0 10px; border-bottom:2px solid #444; display:inline-block; padding-bottom:5px; }
+
+.category-grid {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  justify-content:center;
+  margin-bottom:30px;
+}
+
+.category-card {
+  background:#1e1e1e;
+  width:220px;
+  border-radius:10px;
+  text-align:center;
+  cursor:pointer;
+  transition: transform 0.2s;
+}
+.category-card:hover { transform: scale(1.05); }
+.category-card img {
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:10px 10px 0 0;
+}
+.category-card h3 { margin:10px 0; color:#fff; }
+
+.products {
+  display:none; /* Oculto por defecto */
+  flex-wrap:wrap;
+  gap:15px;
+  justify-content:center;
+}
+.card {
+  background:#1e1e1e;
+  padding:15px;
+  border-radius:10px;
+  width:220px;
+  text-align:center;
+}
+.card img {
+  width:100%;
+  height:130px;
+  object-fit:cover;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+.card h3 { color:#fff; font-size:16px; margin:5px 0; }
+.card p { color:#bb86fc; font-weight:bold; margin:5px 0; }
+.btn {
+  display:inline-block;
+  padding:8px 14px;
+  background:#25D366;
+  color:white;
+  border-radius:6px;
+  text-decoration:none;
+  font-weight:bold;
+  margin-top:5px;
+}
+.btn:hover { background:#128C7E; }
+
+footer {
+  margin-top:30px;
+  padding:15px;
+  background:#1e1e1e;
+  border-top:2px solid #444;
+  text-align:center;
+}
+footer a { color:#25D366; text-decoration:none; }
+footer a:hover { color:#128C7E; }
+
+@media(max-width:600px){
+  .category-card, .card {width:90%;}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Tienda de Ropa y Calzado</h1>
+
+<h2>Categorías</h2>
+<div class="category-grid">
+  <div class="category-card" onclick="showProducts('hombres')">
+    <img src="https://plus.unsplash.com/premium_photo-1663088624029-5886b4fe8960?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MjgxfHxST1BBJTIwSE9NQlJFfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500" alt="Hombres">
+    <h3>Hombres</h3>
+  </div>
+  <div class="category-card" onclick="showProducts('mujeres')">
+    <img src="https://images.unsplash.com/photo-1643825664857-7e6e4124f289?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8Uk9QQSUyMCUyME1VSkVSfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500" alt="Mujeres">
+    <h3>Mujeres</h3>
+  </div>
+  <div class="category-card" onclick="showProducts('ninos')">
+    <img src="https://images.unsplash.com/photo-1601925240970-98447486fcdb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Uk9QQSUyME5JTk98ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500" alt="Niños">
+    <h3>Niños</h3>
+  </div>
+  <div class="category-card" onclick="showProducts('calzado')">
+    <img src="https://plus.unsplash.com/premium_photo-1682435561654-20d84cef00eb?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Q0FMWkFET1N8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500" alt="Calzado">
+    <h3>Calzado</h3>
+  </div>
+</div>
+
+<!-- Productos por categoría -->
+<div id="hombres" class="products">
+  <div class="card">
+    <img src="https://photos.google.com/album/AF1QipN6IkED4Gs6R3O-md03dR7FGe8pjGaq09Y__ano" alt="Camisa Hombre">
+    <h3>Camisa Casual</h3>
+    <p>RD$1200</p>
+    <a href="https://wa.me/18496546746?text=Hola,%20quiero%20comprar%20Camisa%20Casual" class="btn" target="_blank">Comprar</a>
+  </div>
+</div>
+
+<div id="mujeres" class="products">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1542068829-1115f7259450?w=800" alt="Vestido Mujer">
+    <h3>Vestido Elegante</h3>
+    <p>RD$1500</p>
+    <a href="https://wa.me/18496546746?text=Hola,%20quiero%20comprar%20Vestido%20Elegante" class="btn" target="_blank">Comprar</a>
+  </div>
+</div>
+
+<div id="ninos" class="products">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1598032895402-5c0da0b1b1b6?w=800" alt="Conjunto Infantil">
+    <h3>Conjunto Infantil</h3>
+    <p>RD$800</p>
+    <a href="https://wa.me/18496546746?text=Hola,%20quiero%20comprar%20Conjunto%20Infantil" class="btn" target="_blank">Comprar</a>
+  </div>
+</div>
+
+<div id="calzado" class="products">
+  <div class="card">
+    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800" alt="Zapatillas">
+    <h3>Zapatillas Deportivas</h3>
+    <p>RD$2000</p>
+    <a href="https://wa.me/18496546746?text=Hola,%20quiero%20comprar%20Zapatillas%20Deportivas" class="btn" target="_blank">Comprar</a>
+  </div>
+</div>
+
+<footer>
+  <p>📍 Dirección: Calle Hugo  Regalado La Yagua Mao, RD</p>
+  <p>📞 Teléfono: <a href="tel:+18496546746">+1 849-654-6746</a></p>
+  <p>✉️ Email: <a href="mailto:ventas@mitienda.com">alanjose@gmail.com.com</a></p>
+  <p>🌐 Redes: 
+    <a href="https://instagram.com/tuusuario" target="_blank">Instagram</a> | 
+    <a href="https://facebook.com/tuusuario" target="_blank">Facebook</a>
+  </p>
+</footer>
+
+<script>
+// Función para mostrar solo los productos de la categoría seleccionada
+function showProducts(categoryId) {
+  const categories = ['hombres','mujeres','ninos','calzado'];
+  categories.forEach(cat => {
+    document.getElementById(cat).style.display = (cat === categoryId) ? 'flex' : 'none';
+  });
+  document.getElementById(categoryId).scrollIntoView({behavior:'smooth'});
+}
+</script>
+
+</body>
+</html>
